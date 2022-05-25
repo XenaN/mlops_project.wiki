@@ -1,9 +1,36 @@
 It's study project, so if you wnat to experiment with docker you can repeat several steps.
 
-For creation model in docker container and make MLflow experiments inside:
-
-
-
+* log in docker in bash/cmd
+* go to your project path
+* build mlflow server
+ ```
+ docker build -f docker/mlflow_image/Dockerfile -t mlflow_server .
+ ```
+* build model service
+ ```
+ docker build -f docker/model_service/Dockerfile -t model_service .
+ ```
+* run docker-compose
+ ```
+ docker-compose up -d --build
+ ```
+* write 
+ ```
+ docker ps -a
+ ```
+* find postgres container, use its id to find "IPAddress", save it.
+ ```
+ docker inspect <id>
+ ```
+* go to http://127.0.0.1:5050/ in browser
+* click add new server
+* fill:
+    - name = mlflow_bakcend
+    - Connection/Host name = {IPAddress that you save above}
+    - Connection/Username = {POSTGRES_USER from .env}
+    - Connection/Maintenance database = {POSTGRES_DB from .env}
+    - Connection/Password = {POSTGRES_PASSWORD from .env}
+* in http://127.0.0.1:5050/ you can see mlflow experiments, which save after each dvc repro.
 
 PS: for Windows in path _C:\Users\<your user name>\.aws_ add file **_credentials_** with 
 ```
