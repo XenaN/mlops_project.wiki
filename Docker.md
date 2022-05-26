@@ -30,7 +30,10 @@ It's study project, so if you wnat to experiment with docker you can repeat seve
     - Connection/Username = {POSTGRES_USER from .env}
     - Connection/Maintenance database = {POSTGRES_DB from .env}
     - Connection/Password = {POSTGRES_PASSWORD from .env}
-* in http://127.0.0.1:5050/ you can see mlflow experiments, which save after each dvc repro.
+* in http://127.0.0.1:5050/ you can see mlflow experiments, which save after each dvc repro, make several experimets (with different parameters).
+* in http://127.0.0.1:5050/ choose best model version and change that version "Stage" on "Staging"
+
+
 
 PS: for Windows in path _C:\Users\<your user name>\.aws_ add file **_credentials_** with 
 ```
