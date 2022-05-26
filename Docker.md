@@ -25,7 +25,7 @@ It's study project, so if you wnat to experiment with docker you can repeat seve
 * go to http://127.0.0.1:5050/ in browser
 * click add new server
 * fill:
-    - Name = mlflow_bakcend
+    - Name = mlflow_backend
     - Connection/Host name = {IPAddress that you save above}
     - Connection/Username = {POSTGRES_USER from .env}
     - Connection/Maintenance database = {POSTGRES_DB from .env}
