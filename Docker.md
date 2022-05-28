@@ -23,6 +23,7 @@ It's study project, so if you wnat to experiment with docker you can repeat seve
  docker inspect <id>
  ```
 * go to http://127.0.0.1:5050/ in browser
+* log in with credentials from docker_compose.yaml file (pgadmin/environment)
 * click "Add New Server"
 * fill:
     - Name = mlflow_backend
