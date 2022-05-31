@@ -16,7 +16,7 @@ It's study project, so if you wnat to experiment with docker you can repeat seve
  ```
  docker-compose up -d --build
  ```
-
+Note! model_service wil be exited.
 **Find IP address**
 * write 
  ```
