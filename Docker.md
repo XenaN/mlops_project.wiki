@@ -1,5 +1,7 @@
 It's study project, so if you wnat to experiment with docker you can repeat several steps.
 
+
+**Build images**
 * log in docker in bash/cmd
 * go to your project path
 * build mlflow server
@@ -15,7 +17,7 @@ It's study project, so if you wnat to experiment with docker you can repeat seve
  docker-compose up -d --build
  ```
 
-
+**Find IP address**
 * write 
  ```
  docker ps -a
@@ -25,7 +27,7 @@ It's study project, so if you wnat to experiment with docker you can repeat seve
  docker inspect <id>
  ```
 
-
+**Create database server**
 * go to http://127.0.0.1:5050/ in browser
 * log in with credentials from docker_compose.yaml file (pgadmin/environment)
 * click "Add New Server"
@@ -36,19 +38,19 @@ It's study project, so if you wnat to experiment with docker you can repeat seve
     - Connection/Maintenance database = {POSTGRES_DB from .env}
     - Connection/Password = {POSTGRES_PASSWORD from .env}
 
-
+**Create bucket s3**
 * go to http://127.0.0.1:9001/ in browser
 * log in with credentials from .env (AWS_ creds)
-* create bucket named as AWS_S3_BUCKET
+* create bucket named as AWS_S3_BUCKET from .env
 
-
-* in http://127.0.0.1:5000/ you can see mlflow experiments, which save after each dvc repro, make several experimets (with different parameters).
+**Make experiment**
+* in http://127.0.0.1:5000/ you can see mlflow experiments, which save after each dvc repro, make at least one experiment.
 * in http://127.0.0.1:5000/ choose best model version and change "Stage" on "Staging" for that version
 
-
+**Run model service container**
 * arter that may be it will be necessary to repeat _run docker-compose_ step
 
-
+**Test prediction service** 
 * create test data in .csv format, which should contain one column with AQI the day before
 * in folder with test data open bash/cmd and write
  ```
