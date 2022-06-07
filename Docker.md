@@ -73,3 +73,21 @@ aws_access_key_id=
 aws_secret_access_key=
 ```
 from .env 
+
+
+If you want to build your docker images, use nexus. 
+1. Find password for nexus
+```
+docker exec -it nexus bash
+cd nexus-data
+cat admin.password
+```
+2. Go to http://127.0.0.1:8081/ and log in with password, create new one.
+3. Create repo (settings -> repositories -> create new -> docker(hosted))
+4. Write name, http 8123, enable v1
+5. Create tag for your current model and push your model
+```
+docker tag mlflow_server:<tag> 127.0.0.1:8123/mlflow_server
+docker push 127.0.01:8123/mlflow_server:<tag>
+```
+Also you can pull any model.
