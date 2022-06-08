@@ -75,7 +75,7 @@ aws_secret_access_key=
 from .env 
 
 
-If you want to build your docker images, use nexus. 
+If you want to **build your docker images**, use nexus. 
 1. Find password for nexus
 ```
 docker exec -it nexus bash
