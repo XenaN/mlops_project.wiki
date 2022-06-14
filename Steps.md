@@ -1,6 +1,7 @@
 
 
-**Tags for git and dvc **
+**Tags for git and dvc**
+
 ```
 *some script changes*
 dvc repro
